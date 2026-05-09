@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usmani Travel | Premium Pick & Drop Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #ffcc00;
+            --dark: #0a0a16;
+            --light: #ffffff;
+            --gray: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 22, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .business-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--light);
+        }
+
+        .domain {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+
+        .owner-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .phone-numbers {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .phone {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .phone i {
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            opacity: 0.9;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-menu a:hover {
+            opacity: 1;
+            color: var(--primary);
+            background: rgba(255, 204, 0, 0.1);
+        }
+
+        .nav-menu a.active {
+            color: var(--primary);
+            background: rgba(255, 204, 0, 0.1);
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1.2s ease-in-out;
+            opacity: 0;
+        }
+
+        .hero-background.active {
+            opacity: 1;
+        }
+
+        /* Background Images */
+        .bg-premium {
+            background-image: linear-gradient(rgba(30, 0, 60, 0.2), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .bg-beach {
+            background-image: linear-gradient(rgba(30, 0, 60, 0.1), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .bg-city {
+            background-image: linear-gradient(rgba(0, 0, 30, 0.4), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .bg-highway {
+            background-image: linear-gradient(rgba(30, 0, 60, 0.2), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 40%, transparent 60%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+            font-size: 4rem;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 500px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--dark);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #ffdb4d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 204, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--light);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--light);
+            transform: translateY(-3px);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .bg-selector {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .bg-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            cursor: pointer;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .bg-option:hover {
+            transform: translateY(-5px);
+        }
+
+        .bg-option.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+        }
+
+        .bg-option .bg-preview {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bg-option .label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .bg-option:hover .label {
+            opacity: 1;
+        }
+
+        /* Main Content Sections */
+        .content-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 204, 0, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .service-routes {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-routes li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .service-routes li:last-child {
+            border-bottom: none;
+        }
+
+        /* Pricing Section */
+        .pricing-table {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .pricing-header {
+            background: rgba(255, 204, 0, 0.2);
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .pricing-body {
+            padding: 1.5rem;
+        }
+
+        .pricing-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            align-items: center;
+        }
+
+        .pricing-row.header {
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+        }
+
+        .pricing-row:last-child {
+            border-bottom: none;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .pricing-note {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255, 204, 0, 0.1);
+            border-radius: 10px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 204, 0, 0.1);
+        }
+
+        .contact-info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .contact-detail:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-detail i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            width: 30px;
+        }
+
+        /* Fleet Section */
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .vehicle-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 204, 0, 0.1);
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .vehicle-image {
+            height: 200px;
+            background: linear-gradient(45deg, #ffcc00, #ff9900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .vehicle-details {
+            padding: 1.5rem;
+        }
+
+        .vehicle-name {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .vehicle-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .vehicle-features li {
+            padding: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vehicle-features li i {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .logo-container, .contact-info {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .contact-info {
+                align-items: center;
+            }
+            
+            .phone-numbers {
+                justify-content: center;
+            }
+            
+            .hero-section {
+                margin-top: 160px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-text h1 span {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-text h1 span {
+                font-size: 2.5rem;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 22, 0.98);
+                flex-direction: column;
+                padding: 1rem;
+                text-align: center;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .phone-numbers {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .bg-selector {
+                bottom: 1rem;
+            }
+
+            .bg-option {
+                width: 40px;
+                height: 40px;
+            }
+
+            .content-section {
+                padding: 3rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .business-name {
+                font-size: 1.5rem;
+            }
+
+            .owner-name {
+                font-size: 1rem;
+            }
+
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-text h1 span {
+                font-size: 2rem;
+            }
+
+            .bg-selector {
+                gap: 0.5rem;
+            }
+
+            .bg-option {
+                width: 35px;
+                height: 35px;
+            }
+
+            .services-grid, .fleet-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <i class="fas fa-van-shuttle logo-icon"></i>
+            <div class="logo-text">
+                <div class="business-name">Usmani Travel</div>
+                <div class="domain">U.travel</div>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <div class="owner-name">MSHOAIB USMANI</div>
+            <div class="phone-numbers">
+                <div class="phone">
+                    <i class="fas fa-phone"></i>
+                    <span>0316 9200328</span>
+                </div>
+                <div class="phone">
+                    <i class="fas fa-phone"></i>
+                    <span>0320 9763099</span>
+                </div>
+            </div>
+        </div>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav class="nav-menu" id="navMenu">
+            <a href="#home" class="active">Home</a>
+            <a href="#services">Services</a>
+            <a href="#fleet">Our Fleet</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-background bg-premium active" id="bg-premium"></div>
+        <div class="hero-background bg-beach" id="bg-beach"></div>
+        <div class="hero-background bg-city" id="bg-city"></div>
+        <div class="hero-background bg-highway" id="bg-highway"></div>
+        
+        <div class="overlay"></div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1><span>PICK & DROP</span> SERVICE</h1>
+                <div class="tagline">COME JOIN OUR SERVICE AND ENJOY A SAFE AND COMFORTABLE JOURNEY</div>
+                
+                <div class="cta-buttons">
+                    <a href="tel:03169200328" class="btn btn-primary">
+                        <i class="fas fa-phone"></i> Call Now
+                    </a>
+                    <a href="https://wa.me/923169200328" class="btn btn-secondary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background Selector -->
+        <div class="bg-selector">
+            <div class="bg-option active" data-bg="premium">
+                <div class="bg-preview" style="background-image: url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                <div class="label">Premium Highway</div>
+            </div>
+            <div class="bg-option" data-bg="beach">
+                <div class="bg-preview" style="background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                <div class="label">Coastal Beach</div>
+            </div>
+            <div class="bg-option" data-bg="city">
+                <div class="bg-preview" style="background-image: url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                <div class="label">City Night</div>
+            </div>
+            <div class="bg-option" data-bg="highway">
+                <div class="bg-preview" style="background-image: url('https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                <div class="label">Open Highway</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="content-section">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-mountain"></i>
+                </div>
+                <h3 class="service-title">Northern Areas Tours</h3>
+                <p>Comfortable and safe journeys to Pakistan's most beautiful destinations</p>
+                <ul class="service-routes">
+                    <li><span>Haripur to Kashmir</span> <span>9-10 Hours</span></li>
+                    <li><span>Haripur to Naran</span> <span>5-6 Hours</span></li>
+                    <li><span>Haripur to Kaghan</span> <span>5 Hours</span></li>
+                    <li><span>Haripur to Murree</span> <span>3 Hours</span></li>
+                    <li><span>Haripur to Swat</span> <span>4-5 Hours</span></li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-city"></i>
+                </div>
+                <h3 class="service-title">City Transfers</h3>
+                <p>Reliable pick and drop services within and between major cities</p>
+                <ul class="service-routes">
+                    <li><span>Haripur to Islamabad</span> <span>1.5 Hours</span></li>
+                    <li><span>Haripur to Rawalpindi</span> <span>1.5 Hours</span></li>
+                    <li><span>Haripur to Peshawar</span> <span>2 Hours</span></li>
+                    <li><span>Haripur to Abbottabad</span> <span>1 Hour</span></li>
+                    <li><span>Islamabad Airport Transfer</span> <span>1.5 Hours</span></li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 class="service-title">Special Services</h3>
+                <p>Customized transportation solutions for all your needs</p>
+                <ul class="service-routes">
+                    <li><span>Wedding Transportation</span> <span>Custom</span></li>
+                    <li><span>Corporate Travel</span> <span>Custom</span></li>
+                    <li><span>School/College Pickup</span> <span>Custom</span></li>
+                    <li><span>Hospital Transfers</span> <span>24/7</span></li>
+                    <li><span>Tour Packages</span> <span>Custom</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet" class="content-section" style="background: rgba(0,0,0,0.5);">
+        <h2 class="section-title">Our Fleet</h2>
+        <div class="fleet-grid">
+            <div class="vehicle-card">
+                <div class="vehicle-image">
+                    <i class="fas fa-van-shuttle"></i>
+                </div>
+                <div class="vehicle-details">
+                    <h3 class="vehicle-name">Toyota Bolan</h3>
+                    <p>Spacious and comfortable for group travel</p>
+                    <ul class="vehicle-features">
+                        <li><i class="fas fa-check"></i> Seats: 8-10 Persons</li>
+                        <li><i class="fas fa-check"></i> AC Available</li>
+                        <li><i class="fas fa-check"></i> Luggage Space</li>
+                        <li><i class="fas fa-check"></i> Comfortable Seating</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="vehicle-card">
+                <div class="vehicle-image">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="vehicle-details">
+                    <h3 class="vehicle-name">Sedan Cars</h3>
+                    <p>For smaller groups and business travel</p>
+                    <ul class="vehicle-features">
+                        <li><i class="fas fa-check"></i> Seats: 4 Persons</li>
+                        <li><i class="fas fa-check"></i> Full AC</li>
+                        <li><i class="fas fa-check"></i> Fuel Efficient</li>
+                        <li><i class="fas fa-check"></i> Professional Drivers</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="vehicle-card">
+                <div class="vehicle-image">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="vehicle-details">
+                    <h3 class="vehicle-name">Cargo Vehicles</h3>
+                    <p>For goods transportation along with passengers</p>
+                    <ul class="vehicle-features">
+                        <li><i class="fas fa-check"></i> Large Storage</li>
+                        <li><i class="fas fa-check"></i> Safe Transport</li>
+                        <li><i class="fas fa-check"></i> Timely Delivery</li>
+                        <li><i class="fas fa-check"></i> Affordable Rates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="content-section">
+        <h2 class="section-title">Pricing & Rates</h2>
+         
+        
+        <div class="pricing-table">
+            <div class="pricing-header">Popular Routes Pricing (C)</div>
+            <div class="pricing-body">
+               
+                
+                <div class="pricing-row">
+                    <div>Haripur to Islamabad/Rawalpindi</div>
+                    <div class="price">Rs 3,500</div>
+                    <div class="price">Rs 6,500</div>
+                </div>
+                
+                <div class="pricing-row">
+                    <div>Haripur to Abbottabad</div>
+                    <div class="price">Rs 2,000</div>
+                    <div class="price">Rs 3,500</div>
+                </div>
+                
+                <div class="pricing-row">
+                    <div>Haripur to Murree</div>
+                    <div class="price">Rs 5,000</div>
+                    <div class="price">Rs 9,000</div>
+                </div>
+                
+                <div class="pricing-row">
+                    <div>Haripur to Naran/Kaghan</div>
+                    <div class="price">Rs 8,000</div>
+                    <div class="price">Rs 15,000</div>
+                </div>
+                
+                <div class="pricing-row">
+                    <div>Haripur to Swat</div>
+                    <div class="price">Rs 6,500</div>
+                    <div class="price">Rs 12,000</div>
+                </div>
+                
+                <div class="pricing-row">
+                    <div>Haripur to Kashmir</div>
+                    <div class="price">Rs 12,000</div>
+                    <div class="price">Rs 22,000</div>
+                </div>
+                
+                <div class="pricing-row">
+                    <div>Haripur to Islamabad Airport</div>
+                    <div class="price">Rs 4,000</div>
+                    <div class="price">Rs 7,500</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pricing-note">
+            <p><strong>Note:</strong> Prices are for Toyota Bolan (8-10 seater). Rates may vary for other vehicles. 
+            Contact us for special group discounts, monthly packages, and customized tour rates.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="content-section" style="background: rgba(0,0,0,0.5);">
+        <h2 class="section-title">Contact Us</h2>
+        
+        <div class="contact-container">
+            <div class="contact-info-card">
+                <h3>Get in Touch</h3>
+                <div class="contact-detail">
+                    <i class="fas fa-user"></i>
+                    <div>
+                        <strong>Owner:</strong> MSHOAIB USMANI
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Primary:</strong> 0316 9200328
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Secondary:</strong> 0320 9763099
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Service Hours:</strong> 24/7 Available
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Base Location:</strong> Haripur, Pakistan
+                    </div>
+                </div>
+                
+                <div class="cta-buttons" style="margin-top: 2rem;">
+                    <a href="tel:03169200328" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-phone"></i> Call Now for Booking
+                    </a>
+                </div>
+            </div>
+            
+            <div class="contact-info-card">
+                <h3>Why Choose Us?</h3>
+                <div class="contact-detail">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong>Safe & Insured:</strong> Fully insured vehicles with trained drivers
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>24/7 Service:</strong> Available round the clock for your convenience
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-star"></i>
+                    <div>
+                        <strong>Premium Experience:</strong> Comfortable and reliable service
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div>
+                        <strong>Affordable Rates:</strong> Competitive pricing with no hidden charges
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <strong>Group Discounts:</strong> Special rates for groups and families
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Usmani Travel</h3>
+                <p>Premium pick and drop service providing safe, comfortable, and reliable transportation across Pakistan.</p>
+                <div class="contact-detail" style="padding-left: 0;">
+                    <i class="fas fa-van-shuttle"></i>
+                    <div>U.travel | Since 2010</div>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#fleet">Our Fleet</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-user"></i> MSHOAIB USMANI</li>
+                    <li><i class="fas fa-phone"></i> 0316 9200328</li>
+                    <li><i class="fas fa-phone"></i> 0320 9763099</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Haripur, Pakistan</li>
+                    <li><i class="fas fa-clock"></i> 24/7 Service</li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Popular Routes</h3>
+                <ul class="footer-links">
+                    <li>Haripur to Islamabad</li>
+                    <li>Haripur to Naran</li>
+                    <li>Haripur to Kashmir</li>
+                    <li>Haripur to Murree</li>
+                    <li>Haripur to Swat</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Usmani Travel | U.travel. All rights reserved.</p>
+            <p style="margin-top: 0.5rem;">Designed with ❤️ for safe and comfortable journeys</p>
+        </div>
+    </footer>
+
+    <script>
+        // Background selector functionality
+        const backgrounds = document.querySelectorAll('.hero-background');
+        const bgOptions = document.querySelectorAll('.bg-option');
+        
+        // Function to change background
+        function changeBackground(bgType) {
+            // Hide all backgrounds
+            backgrounds.forEach(bg => {
+                bg.classList.remove('active');
+            });
+            
+            // Show selected background
+            const selectedBg = document.getElementById(`bg-${bgType}`);
+            if (selectedBg) {
+                selectedBg.classList.add('active');
+            }
+            
+            // Update active option
+            bgOptions.forEach(option => {
+                option.classList.remove('active');
+                if (option.getAttribute('data-bg') === bgType) {
+                    option.classList.add('active');
+                }
+            });
+        }
+        
+        // Add event listeners to background options
+        bgOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const bgType = option.getAttribute('data-bg');
+                changeBackground(bgType);
+            });
+        });
+        
+        // Auto cycle backgrounds every 8 seconds
+        let currentBgIndex = 0;
+        const bgTypes = ['premium', 'beach', 'city', 'highway'];
+        
+        function autoCycleBackgrounds() {
+            currentBgIndex = (currentBgIndex + 1) % bgTypes.length;
+            changeBackground(bgTypes[currentBgIndex]);
+        }
+        
+        // Start auto cycle
+        let autoCycle = setInterval(autoCycleBackgrounds, 8000);
+        
+        // Pause auto cycle when user interacts with selector
+        bgOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                clearInterval(autoCycle);
+                // Restart auto cycle after 30 seconds of inactivity
+                setTimeout(() => {
+                    autoCycle = setInterval(autoCycleBackgrounds, 8000);
+                }, 30000);
+            });
+        });
+        
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                
+                // Update active nav link
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight active section based on scroll position
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            changeBackground('premium');
+        });
+    </script>
+</body>
+</html>
