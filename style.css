@@ -938,4 +938,26 @@ body {
       grid-template-columns: 1fr;
   }
 }
-  
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  .header,
+  .container {
+    flex-direction: column;
+  }
+
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-text h1 span {
+    font-size: 2rem;
+  }
+}
